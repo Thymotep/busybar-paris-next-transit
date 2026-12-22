@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "app.thymotep.paris_next_transit",
+  "name": "Next Transit",
+  "version": "1.0.0",
+  "api_version": "29.1.0",
+  "description": "Next catchable public transport departures in Paris, live from PRIM",
+  "author": "Thymotep"
+}

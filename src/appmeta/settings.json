@@ -1,0 +1,792 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "api_key": {
+      "type": "string",
+      "label": "PRIM API key",
+      "default": "",
+      "max_length": 128,
+      "sensitive": true,
+      "description": "Free at prim.iledefrance-mobilites.fr"
+    },
+    "language": {
+      "type": "enum",
+      "label": "Language",
+      "default": "fr",
+      "options": [
+        {
+          "value": "fr",
+          "label": "Francais"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    },
+    "lines_per_screen": {
+      "type": "enum",
+      "label": "Lines per screen",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    "rotation_seconds": {
+      "type": "integer",
+      "label": "Rotation (s)",
+      "default": 8,
+      "min": 3,
+      "max": 120
+    },
+    "margin_minutes": {
+      "type": "integer",
+      "label": "Safety margin (min)",
+      "default": 1,
+      "min": 0,
+      "max": 30,
+      "description": "Added to the walking time"
+    },
+    "refresh_seconds": {
+      "type": "integer",
+      "label": "Refresh (s)",
+      "default": 60,
+      "min": 20,
+      "max": 900,
+      "step": 10
+    },
+    "active_from": {
+      "type": "time",
+      "label": "Active from",
+      "default": "06:00:00",
+      "description": "No PRIM calls outside these hours"
+    },
+    "active_to": {
+      "type": "time",
+      "label": "Active until",
+      "default": "23:00:00",
+      "description": "Same time as the start = always active"
+    },
+    "daily_budget": {
+      "type": "integer",
+      "label": "Requests per day",
+      "default": 900,
+      "min": 10,
+      "max": 100000,
+      "step": 50,
+      "description": "The default PRIM quota is 1000"
+    },
+    "slot1": {
+      "type": "group",
+      "label": "Line 1",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    },
+    "slot2": {
+      "type": "group",
+      "label": "Line 2",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    },
+    "slot3": {
+      "type": "group",
+      "label": "Line 3",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    },
+    "slot4": {
+      "type": "group",
+      "label": "Line 4",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    },
+    "slot5": {
+      "type": "group",
+      "label": "Line 5",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    },
+    "slot6": {
+      "type": "group",
+      "label": "Line 6",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    },
+    "slot7": {
+      "type": "group",
+      "label": "Line 7",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    },
+    "slot8": {
+      "type": "group",
+      "label": "Line 8",
+      "fields": {
+        "enabled": {
+          "type": "boolean",
+          "label": "Enabled",
+          "default": false
+        },
+        "mode": {
+          "type": "enum",
+          "label": "Mode",
+          "default": "metro",
+          "options": [
+            {
+              "value": "metro",
+              "label": "Metro"
+            },
+            {
+              "value": "rer",
+              "label": "RER"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "tram",
+              "label": "Tram"
+            },
+            {
+              "value": "train",
+              "label": "Train"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "label": "Line number",
+          "default": "",
+          "max_length": 6
+        },
+        "badge_color": {
+          "type": "color",
+          "label": "Badge color",
+          "default": "#0055C8"
+        },
+        "badge_text": {
+          "type": "color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        "line_id": {
+          "type": "string",
+          "label": "Line ID",
+          "default": "",
+          "description": "Example: C01371"
+        },
+        "stop_id": {
+          "type": "string",
+          "label": "Stop ID",
+          "default": "",
+          "description": "SP:462358 for a whole stop, 463159 for one platform"
+        },
+        "directions": {
+          "type": "string",
+          "label": "Destinations",
+          "default": "",
+          "max_length": 255,
+          "description": "Separated by commas. !Mitry excludes. Empty = all"
+        },
+        "destination": {
+          "type": "string",
+          "label": "Shown name",
+          "default": "",
+          "max_length": 32,
+          "description": "Replaces the destination. Empty = automatic"
+        },
+        "walk_minutes": {
+          "type": "integer",
+          "label": "Walk (min)",
+          "default": 5,
+          "min": 0,
+          "max": 120,
+          "description": "From your door to the platform"
+        }
+      }
+    }
+  }
+}

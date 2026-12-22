@@ -1,0 +1,32 @@
+{
+  "name": "next-transit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Next catchable public transport departures in Paris, live from PRIM",
+  "author": "Thymotep",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "busy-cli build",
+    "app:install": "busy-cli app install",
+    "app:uninstall": "busy-cli app uninstall",
+    "app:run": "busy-cli app run",
+    "app:stop": "busy-cli app stop",
+    "test": "node --test \"test/*.test.ts\"",
+    "setup": "node tools/setup.mjs",
+    "preview": "node tools/preview.ts",
+    "prim:check": "node tools/prim-check.mjs"
+  },
+  "engines": {
+    "node": ">=24 <26"
+  },
+  "devDependencies": {
+    "@busy-app/cli": "^0.6.0",
+    "typescript": "~6.0.3",
+    "vite": "8.1.4"
+  },
+  "dependencies": {
+    "@busy-app/busy-lib": "^0.21.1"
+  },
+  "license": "GPL-3.0-only"
+}
