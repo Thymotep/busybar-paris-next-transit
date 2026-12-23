@@ -15,6 +15,8 @@ const TICK_MS = 1000;
 const REQUEST_GAP = 1;
 const MANUAL_GAP = 15;
 const HOLD = 20;
+/** Outside the active hours the screen is black, except for this long after the start or a button. */
+const PEEK = 10;
 /** After a refused key, try again this often: the key may have been fixed on PRIM's side. */
 const KEY_RETRY = 1800;
 
@@ -88,6 +90,7 @@ function run(settings: Settings, painter: Painter, onExit: () => void): (event: 
   let request: AbortController | null = null;
   let manualAt = 0;
   let refreshing: Feed | null = null;
+  let peekUntil = Date.now() / 1000 + PEEK;
 
   const now = () => Date.now() / 1000 + drift;
   const clock = () => {
@@ -228,6 +231,7 @@ function run(settings: Settings, painter: Painter, onExit: () => void): (event: 
     if (slots.length === 0) return messageScreen(text.noSlot, text.openSettings);
     if (!settings.key) return messageScreen(text.noKey, text.openSettings);
     if (!active()) {
+      if (Date.now() / 1000 >= peekUntil) return [];
       const h = Math.floor(settings.from / 3600);
       const m = Math.floor(settings.from / 60) % 60;
       return messageScreen(text.paused, `${text.resumesAt} ${h}:${m < 10 ? "0" : ""}${m}`);
@@ -277,6 +281,11 @@ function run(settings: Settings, painter: Painter, onExit: () => void): (event: 
 
   return (event) => {
     if (stopped) return;
+    if (event.key !== "back" && !active()) {
+      peekUntil = Date.now() / 1000 + PEEK;
+      painter.show(screen());
+      return;
+    }
     if (event.key === "encoder") {
       if (pages < 2) return;
       turn(event.delta);
@@ -288,7 +297,7 @@ function run(settings: Settings, painter: Painter, onExit: () => void): (event: 
       turnAt = now() + HOLD;
     } else if (event.key === "start") {
       const t = now();
-      if (t - manualAt < MANUAL_GAP || slots.length === 0 || !active()) return;
+      if (t - manualAt < MANUAL_GAP || slots.length === 0) return;
       manualAt = t;
       // Quota blocks stay: asking again would only waste requests.
       if (problem !== "quota") quietUntil = 0;

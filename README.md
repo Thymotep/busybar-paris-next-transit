@@ -80,7 +80,7 @@ Editable in the bar's web interface, or with `npm run setup` for the lines.
 | Rotation | 8 s | |
 | Safety margin | 1 min | added to every walking time |
 | Refresh | 60 s | time between two refreshes of a line |
-| Active from / until | 06:00 to 23:00 | no PRIM calls outside; equal times mean always |
+| Active from / until | 06:00 to 23:00 | outside, no PRIM calls and a black screen (a button shows when it resumes); equal times mean always |
 | Requests per day | 900 | the app stops there |
 
 Each of the 8 lines has a mode, number, colors, line ID, stop ID, destinations, optional display name and walking time.
